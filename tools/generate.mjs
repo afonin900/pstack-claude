@@ -80,6 +80,8 @@ export const PORTABLE_ASSETS = [
   },
   { source: "LICENSE-thermos", target: "poteto-mode/references/licenses/LICENSE-thermos" },
   { source: "NOTICE-skills.md", target: "poteto-mode/references/licenses/NOTICE.md" },
+  { source: "LICENSE-pstack-orca", target: "poteto-mode/references/licenses/LICENSE-pstack-orca" },
+  { source: "NOTICE-pstack-orca.md", target: "poteto-mode/references/licenses/NOTICE-pstack-orca.md" },
 ];
 
 // The generator removes every entry of these directories that no planned path
