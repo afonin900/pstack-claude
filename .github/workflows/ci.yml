@@ -24,7 +24,7 @@ jobs:
           # The release check below compares the tree with HEAD^1: the base
           # commit a pull request's merge commit was made from, or the commit
           # before a push to main.
-          fetch-depth: 0
+          fetch-depth: 2
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version: "1.4.4"
@@ -52,10 +52,12 @@ jobs:
           # subsequent edits against that release during the import.
           upstream_release=73c70134789c5a8825e85b7f7ac27728ab8d13a7
           if [[ "$GITHUB_REPOSITORY" == afonin900/pstack-claude &&
-                "$base" == b9ad5023c36a1cbc4c0162caf40620bc8bd79b41 ]] &&
-             git merge-base --is-ancestor "$upstream_release" HEAD; then
-            bun tools/release.mjs check "$upstream_release" --no-release
-            exit
+                "$base" == b9ad5023c36a1cbc4c0162caf40620bc8bd79b41 ]]; then
+            git fetch --unshallow origin "$GITHUB_REF"
+            if git merge-base --is-ancestor "$upstream_release" HEAD; then
+              bun tools/release.mjs check "$upstream_release" --no-release
+              exit
+            fi
           fi
           case "$EVENT:$ASSOCIATION" in
             push:* | pull_request:OWNER | pull_request:MEMBER | pull_request:COLLABORATOR)
